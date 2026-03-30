@@ -1,13 +1,15 @@
-const express = require('express');
+const express = require("express");
 const app = express();
-const PORT = 5005 || process.env.PORT;
 
-app.get('/', (req, res) => {
-  res.send('Hello from port 5005!');
+app.get("/", (req, res) => {
+  res.send("Hello from port 5005!");
 });
 
-app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
-});
+// Only start server if NOT in test
+if (process.env.NODE_ENV !== "test") {
+  app.listen(5005, () => {
+    console.log("Server is running on http://localhost:5005");
+  });
+}
 
 module.exports = app;
