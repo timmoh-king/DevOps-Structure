@@ -24,3 +24,6 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+      - name: Say Hello
+        run: echo "GitHub Actions is working 🚀"
